@@ -21,7 +21,7 @@ $('#dim').onclick=$('#cl').onclick=shut;
 // ayam
 let st;$('#bird').onclick=e=>{burst(e.clientX,e.clientY,'❤');$('#say').classList.add('on');clearTimeout(st);st=setTimeout(()=>$('#say').classList.remove('on'),2200)};
 // ucapan
-const WS=["Semoga hatimu hangat sepanjang musim hujan dan dingin ini.","Semoga rezekimu sederas hujan, tapi nggak bikin banjir.","Semoga 2027 jadi tahun yang ramah buat kamu.","Semoga tiap capekmu ada hasilnya.","Semoga kamu selalu punya alasan buat ketawa.","Terima kasih sudah jadi temanku. Beneran."];let wi=Math.floor(Math.random()*WS.length);
+const WS=["Jangan lupa makan.","Istirahat yang cukup.","Jangan lupa beli nasi kuning kesayangan lu.","Makasih udah mau temenan sama gua."];let wi=0;
 $('#pick').onclick=()=>{const c=$('#wc');c.textContent=WS[wi++%WS.length];c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')};
 // memory
 const E=['🎄','🎁','⛄','🔔','⭐','🦌'];let first=null,lock=false,mv=0,ok=0;
@@ -31,6 +31,6 @@ $('#mv').textContent='langkah: 0';$('#win').textContent='';
 $$('.m').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('f'))return;b.classList.add('f');
 if(!first){first=b;return}
 mv++;$('#mv').textContent='langkah: '+mv;const a=first;
-if(a.querySelector('.b').textContent==b.querySelector('.b').textContent){first=null;if(++ok==6)$('#win').textContent=`Cocok semua dalam ${mv} langkah! Merry Christmas, Solasta 🎉`}
+if(a.querySelector('.b').textContent==b.querySelector('.b').textContent){first=null;if(++ok==6)$('#win').textContent=`Cocok semua dalam ${mv} langkah! Merry Christmas, Olei 🎉`}
 else{lock=true;setTimeout(()=>{a.classList.remove('f');b.classList.remove('f');first=null;lock=false},800)}})}
 $('#again').onclick=mem;mem();
